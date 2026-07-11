@@ -172,3 +172,51 @@ void Hospital::addDoctor()
 
     cout << "\nDoctor Added Successfully!\n";
 }
+void Hospital::viewDoctors()
+{
+    ifstream file("data/doctors.txt");
+
+    if (!file)
+    {
+        cout << "\nNo doctor records found!\n";
+        return;
+    }
+
+    string line;
+
+    cout << "\n========== Doctor Records ==========\n";
+
+    while (getline(file, line))
+    {
+        cout << line << endl;
+    }
+
+    file.close();
+}
+void Hospital::scheduleAppointment()
+{
+    int patientId;
+    int doctorId;
+    string date;
+
+    cout << "\nEnter Patient ID: ";
+    cin >> patientId;
+
+    cout << "Enter Doctor ID: ";
+    cin >> doctorId;
+
+    cin.ignore();
+
+    cout << "Enter Appointment Date (DD/MM/YYYY): ";
+    getline(cin, date);
+
+    ofstream file("data/appointments.txt", ios::app);
+
+    file << patientId << ","
+         << doctorId << ","
+         << date << endl;
+
+    file.close();
+
+    cout << "\nAppointment Scheduled Successfully!\n";
+}
