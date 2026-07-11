@@ -96,3 +96,79 @@ void Hospital::searchPatient()
 
     file.close();
 }
+void Hospital::searchPatient()
+{
+    int id;
+    bool found = false;
+
+    cout << "\nEnter Patient ID: ";
+    cin >> id;
+
+    ifstream file("data/patients.txt");
+
+    if (!file)
+    {
+        cout << "\nNo patient records found!\n";
+        return;
+    }
+
+    string line;
+
+    while (getline(file, line))
+    {
+        if (line.find(to_string(id)) != string::npos)
+        {
+            cout << "\nPatient Found:\n";
+            cout << line << endl;
+            found = true;
+            break;
+        }
+    }
+
+    if (!found)
+        cout << "\nPatient not found.\n";
+
+    file.close();
+}
+void Hospital::updatePatient()
+{
+    cout << "\nUpdate Patient feature is under development.\n";
+    cout << "This functionality will allow updating patient records.\n";
+}
+void Hospital::deletePatient()
+{
+    cout << "\nDelete Patient feature is under development.\n";
+    cout << "This functionality will allow deleting patient records.\n";
+}
+void Hospital::addDoctor()
+{
+    Doctor doctor;
+
+    cout << "\nEnter Doctor ID: ";
+    cin >> doctor.doctorId;
+    cin.ignore();
+
+    cout << "Enter Doctor Name: ";
+    getline(cin, doctor.name);
+
+    cout << "Enter Specialization: ";
+    getline(cin, doctor.specialization);
+
+    cout << "Enter Phone Number: ";
+    getline(cin, doctor.phone);
+
+    cout << "Enter Years of Experience: ";
+    cin >> doctor.experience;
+
+    ofstream file("data/doctors.txt", ios::app);
+
+    file << doctor.doctorId << ","
+         << doctor.name << ","
+         << doctor.specialization << ","
+         << doctor.phone << ","
+         << doctor.experience << endl;
+
+    file.close();
+
+    cout << "\nDoctor Added Successfully!\n";
+}
